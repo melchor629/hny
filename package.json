@@ -23,7 +23,7 @@
   },
   "devDependencies": {
     "@melchor629/oxfmt-config": "^0.1.0",
-    "oxfmt": "^0.77.0",
+    "oxfmt": "^0.79.0",
     "serve": "^14.2.5",
     "typescript": "^6.0.0"
   },
