@@ -3,3 +3,59 @@
 :root {
   color-scheme: dark;
 }
+
+#years-list {
+  container-name: --scroll;
+  container-type: scroll-state;
+
+  .scroll-button {
+    display: none;
+    @apply absolute my-1.5 cursor-pointer rounded-lg bg-green-800/20 px-2 text-white shadow-sm backdrop-blur-lg transition-all hover:bg-green-700;
+  }
+
+  .link-button {
+    @apply inline-block rounded-lg bg-green-800 px-4 py-1.5 text-white no-underline transition-colors hover:bg-green-700;
+  }
+
+  ul {
+    li:first-child {
+      .link-button {
+        @apply bg-green-700 text-orange-200 hover:bg-green-600 hover:text-orange-100;
+      }
+    }
+  }
+}
+
+@container --scroll scroll-state(scrollable: x) {
+  #years-list > ul {
+    @apply px-10;
+  }
+
+  #years-list .scroll-button {
+    display: inline-block;
+    opacity: 0;
+    cursor: auto;
+
+    &.scroll-button--start {
+      @apply left-0 ml-1;
+    }
+
+    &.scroll-button--end {
+      @apply right-0 mr-1;
+    }
+  }
+}
+
+@container --scroll scroll-state(scrollable: left) {
+  #years-list .scroll-button.scroll-button--start {
+    opacity: 1;
+    cursor: pointer;
+  }
+}
+
+@container --scroll scroll-state(scrollable: right) {
+  #years-list .scroll-button.scroll-button--end {
+    opacity: 1;
+    cursor: pointer;
+  }
+}

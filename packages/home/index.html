@@ -52,19 +52,26 @@
       id="hny-container"
     >
       <h1
-        class="pointer-events-none mb-2 rounded-md bg-green-700 px-2 py-1 text-2xl text-white/90 select-none"
+        class="pointer-events-none mb-4 rounded-md bg-green-700/90 px-2 py-1 text-2xl text-white/90 select-none"
       >
-        Happy new years
+        <span>🎉</span>
+        <span>Happy new years</span>
+        <span class="inline-block rotate-270">🎉</span>
       </h1>
-      <ul
+      <div
         id="years-list"
-        class="pl-0"
-      ></ul>
+        class="scroll flex max-w-full scrollbar-none scrollbar-thumb-green-100 flex-row gap-2 overflow-x-auto"
+      >
+        <button class="scroll-button scroll-button--start">&lt;</button>
+        <ul class="flex grow flex-row gap-2"></ul>
+        <button class="scroll-button scroll-button--end">&gt;</button>
+      </div>
     </div>
 
     <script
       type="module"
       src="src/index.js"
+      defer
     ></script>
   </body>
 </html>

@@ -30,6 +30,32 @@ const init = (container) => {
   document.addEventListener('touchstart', cancelDisappear, { passive: true })
   document.addEventListener('keydown', cancelDisappear, { passive: true })
 
+  const yearsList = container.querySelector('#years-list')
+  const before = yearsList.querySelector('.scroll-button--start')
+  const scrollDistance = 66 * 1.5
+  before.addEventListener(
+    'pointerup',
+    () => {
+      yearsList.scroll({
+        left: Math.max(0, yearsList.scrollLeft - scrollDistance),
+        behavior: 'smooth',
+      })
+    },
+    { passive: true },
+  )
+
+  const after = yearsList.querySelector('.scroll-button--end')
+  after.addEventListener(
+    'pointerup',
+    () => {
+      yearsList.scroll({
+        left: yearsList.scrollLeft + scrollDistance,
+        behavior: 'smooth',
+      })
+    },
+    { passive: true },
+  )
+
   cancelDisappear()
 }
 
