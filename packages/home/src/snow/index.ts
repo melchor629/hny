@@ -5,7 +5,7 @@ import renderLoop from './render-loop'
 
 let blurred = false
 let lastTime = 0
-let renderLoopHandle = null
+let renderLoopHandle: number | null = null
 
 const scene = new Scene()
 const camera = new PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 50)
@@ -22,13 +22,13 @@ camera.position.z = 5
 
 const composer = createPostProcessComposer(renderer, scene, camera)
 
-const changePixelRatio = (pixelRatio) => {
+const changePixelRatio = (pixelRatio: number) => {
   renderer.setPixelRatio(pixelRatio)
   composer.setPixelRatio(pixelRatio)
   particles.changeDevicePixelRatio(pixelRatio)
 }
 
-const resize = ({ width, height }) => {
+const resize = ({ width, height }: { width: number; height: number }) => {
   renderer.setSize(width, height)
   changePixelRatio(window.devicePixelRatio)
 
@@ -37,11 +37,16 @@ const resize = ({ width, height }) => {
   camera.updateProjectionMatrix()
 
   composer.setSize(width, height)
+
+  composer.render(1 / 60)
 }
 
 const blur = () => {
   blurred = true
-  cancelAnimationFrame(renderLoopHandle)
+  if (renderLoopHandle) {
+    cancelAnimationFrame(renderLoopHandle)
+    renderLoopHandle = null
+  }
 }
 
 const focus = () => {
@@ -50,7 +55,7 @@ const focus = () => {
   renderLoopHandle = requestAnimationFrame(animate)
 }
 
-const animate = (time) => {
+const animate = (time: number) => {
   if (lastTime === 0) {
     lastTime = time - 1 / 60
   }
@@ -77,9 +82,9 @@ const animate = (time) => {
 /**
  * Initializes the snow background
  *
- * @param container {HTMLDivElement} container
+ * @param container Container
  */
-export default (container) => {
+export default (container: HTMLDivElement) => {
   container.appendChild(renderer.domElement)
 
   resize(container.getBoundingClientRect())
@@ -89,11 +94,11 @@ export default (container) => {
   window.addEventListener('blur', blur, { passive: true })
   window.addEventListener('focus', focus, { passive: true })
 
-  if (document.fullscreenEnabled || document.webkitFullscreenEnabled) {
+  if (document.fullscreenEnabled) {
     document.addEventListener(
       'keypress',
       (e) => {
-        const fullscreenElement = document.fullscreenElement || document.webkitFullscreenElement
+        const { fullscreenElement } = document
         if (e.key.toLowerCase() === 'f' && !fullscreenElement) {
           container
             .requestFullscreen({ navigationUI: 'hide' })

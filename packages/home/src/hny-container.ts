@@ -5,10 +5,10 @@ const opacityClass = 'opacity-0'
 /**
  * Starts event listeners for the container.
  *
- * @param container {HTMLDivElement} container
+ * @param container Container
  */
-const init = (container) => {
-  let disappearHandle = null
+const init = (container: HTMLDivElement) => {
+  let disappearHandle: number | null = null
 
   const disappear = () => {
     container.classList.add(opacityClass)
@@ -17,7 +17,7 @@ const init = (container) => {
 
   const cancelDisappear = debounce(
     () => {
-      clearTimeout(disappearHandle)
+      if (disappearHandle) clearTimeout(disappearHandle)
       container.classList.remove(opacityClass)
       disappearHandle = setTimeout(disappear, 15_000)
     },
@@ -30,8 +30,8 @@ const init = (container) => {
   document.addEventListener('touchstart', cancelDisappear, { passive: true })
   document.addEventListener('keydown', cancelDisappear, { passive: true })
 
-  const yearsList = container.querySelector('#years-list')
-  const before = yearsList.querySelector('.scroll-button--start')
+  const yearsList = container.querySelector('#years-list')!
+  const before = yearsList.querySelector('.scroll-button--start')!
   const scrollDistance = 66 * 1.5
   before.addEventListener(
     'pointerup',
@@ -44,7 +44,7 @@ const init = (container) => {
     { passive: true },
   )
 
-  const after = yearsList.querySelector('.scroll-button--end')
+  const after = yearsList.querySelector('.scroll-button--end')!
   after.addEventListener(
     'pointerup',
     () => {

@@ -1,3 +1,4 @@
+import {} from '@melchor629/hny-scripts'
 import hnyContainer from './hny-container'
 import snow from './snow'
 
@@ -14,7 +15,7 @@ if (import.meta.env.PROD && month === 1 && now.getDate() <= 6) {
   }
 }
 
-const yearsListElement = document.getElementById('years-list').querySelector('ul')
+const yearsListElement = document.getElementById('years-list')!.querySelector('ul')!
 for (const year of years) {
   const linkElement = document.createElement('a')
   linkElement.href = `/${year}/`
@@ -29,5 +30,5 @@ for (const year of years) {
   yearsListElement.appendChild(liElement)
 }
 
-snow(document.body.querySelector('#canvas-container'))
-hnyContainer(document.body.querySelector('#hny-container'))
+snow(document.body.querySelector('#canvas-container')!)
+hnyContainer(document.body.querySelector('#hny-container')!)

@@ -1,6 +1,11 @@
 import { inRange } from 'lodash-es'
-import { Vector3, Camera } from 'three'
+import { Vector3, type Camera } from 'three'
 import geometry, { generateRandomPos, generateRandomInitialAcceleration } from './geometry'
+
+declare global {
+  function project(x: number, y: number, z?: number): Vector3
+  function unproject(x: number, y: number, z?: number): Vector3
+}
 
 const speed = new Vector3(-0.08, -0.1, 0)
 const accel = new Vector3(0.01, -0.02, 0)
@@ -12,10 +17,10 @@ const accel = new Vector3(0.01, -0.02, 0)
  * particle goes outside the screen, the Y acceleration is slow down a bit instead of reset, to keep
  * the momentum of all the particles.
  *
- * @param {number} delta Delta time for that frame
- * @param {Camera} camera Camera for the scene
+ * @param delta Delta time for that frame
+ * @param camera Camera for the scene
  */
-const renderLoop = (delta, camera) => {
+const renderLoop = (delta: number, camera: Camera) => {
   const pos = geometry.attributes.position.array
 
   for (let i = 0; i < pos.length; i += 3) {
