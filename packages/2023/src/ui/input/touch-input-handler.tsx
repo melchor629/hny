@@ -52,12 +52,12 @@ export default function TouchInputHandler({
   }, [joystickCenter])
 
   const onJoystickTouchStart: TouchEventHandler<HTMLDivElement> = useCallback((e) => {
-    if (touchIdRef.current != null) {
+    if (touchIdRef.current != null || e.changedTouches.length === 0) {
       // ignore other touches
       return
     }
 
-    const touch = e.changedTouches.item(0)
+    const touch = e.changedTouches.item(0)!
     const box = (e.target as HTMLDivElement).getBoundingClientRect()
     const [centerX, centerY] = [box.x + box.width / 2, box.y + box.height / 2]
     const center = [touch.clientX - centerX, touch.clientY - centerY] as const
