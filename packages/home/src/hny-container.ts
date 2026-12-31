@@ -32,7 +32,7 @@ const init = (container: HTMLDivElement) => {
 
   const yearsList = container.querySelector('#years-list')!
   const before = yearsList.querySelector('.scroll-button--start')!
-  const scrollDistance = 66 * 1.5
+  const scrollDistance = 66 * 4
   before.addEventListener(
     'pointerup',
     () => {

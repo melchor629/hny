@@ -10,7 +10,15 @@
 
   .scroll-button {
     display: none;
-    @apply absolute my-1.5 cursor-pointer rounded-lg bg-green-800/20 px-2 text-white shadow-sm backdrop-blur-lg transition-all hover:bg-green-700;
+    @apply absolute cursor-pointer rounded-lg bg-green-800/20 px-2 py-1.5 text-white shadow-sm backdrop-blur-lg transition-all hover:bg-green-600/20;
+
+    &.scroll-button--start {
+      @apply left-0 ml-1;
+    }
+
+    &.scroll-button--end {
+      @apply right-0 mr-1;
+    }
   }
 
   .link-button {
@@ -28,21 +36,13 @@
 
 @container --scroll scroll-state(scrollable: x) {
   #years-list > ul {
-    @apply px-10;
+    @apply px-8;
   }
 
   #years-list .scroll-button {
     display: inline-block;
     opacity: 0;
     cursor: auto;
-
-    &.scroll-button--start {
-      @apply left-0 ml-1;
-    }
-
-    &.scroll-button--end {
-      @apply right-0 mr-1;
-    }
   }
 }
 
@@ -55,6 +55,18 @@
 
 @container --scroll scroll-state(scrollable: right) {
   #years-list .scroll-button.scroll-button--end {
+    opacity: 1;
+    cursor: pointer;
+  }
+}
+
+@supports not (container-type: scroll-state) {
+  #years-list {
+    @apply px-8;
+  }
+
+  #years-list .scroll-button {
+    display: inline-block;
     opacity: 1;
     cursor: pointer;
   }
