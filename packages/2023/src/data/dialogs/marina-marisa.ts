@@ -1497,15 +1497,15 @@ export const marisaDialog = newDialog('marisa', () => Math.trunc(Math.random() *
  * - Is marina gelous about the player? no, she is protective of her love, and marina does not know
  *   you and your intentions
  * - Is marina a tsundere? ... in the past, probably
- * - Is this healing/regeneration power related to marisa feelings to marina? in a way, yes. marisa do
- *   not want to see marina wounded. but also both like to help others the best way they can:
+ * - Is this healing/regeneration power related to marisa feelings to marina? in a way, yes. marisa
+ *   do not want to see marina wounded. but also both like to help others the best way they can:
  *   healing! also note that marina can also help with fighting, but she would rather not use this
  *   way...
- * - But wait, why marina, which loves fighting, changed so much? my friend, love, that's all what you
- *   need
+ * - But wait, why marina, which loves fighting, changed so much? my friend, love, that's all what
+ *   you need
  * - Did they know chris? yep
- * - Do they hate the supreme wizard? marina do hate him. marisa, instead, do not hate him, but do not
- *   like the decision he took against them.
+ * - Do they hate the supreme wizard? marina do hate him. marisa, instead, do not hate him, but do
+ *   not like the decision he took against them.
  * - Are they really powerful? healing/regeneration requires a lot of "energy". So yeah, they really
  *   are powerful. remember too that marina is a good fighter, but focus more on they main power
  *   instead.
