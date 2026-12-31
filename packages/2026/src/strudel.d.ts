@@ -1,5 +1,6 @@
 declare module '@strudel/web' {
   interface InitStrudelOptions {
+    audioContext?: AudioContext | null
     prebake?: () => void | Promise<void>
   }
 

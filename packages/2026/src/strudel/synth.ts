@@ -78,6 +78,8 @@ export const sliderMappings = Object.freeze({
 
 export const init = async () => {
   await initStrudel({
+    // NOTE: provide own audio context as the internal one is created and the closed :|
+    audioContext: new AudioContext(),
     prebake: () => samples('github:tidalcycles/dirt-samples'),
   })
 }
