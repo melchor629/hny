@@ -1,0 +1,18 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="32"
+  height="32"
+  viewBox="32"
+  fill="white"
+>
+  <rect x="0" y="0" width="32" height="32" rx="4" ry="4" fill="oklab(0.9 -0.133461 0.0768393 / 1)" />
+  <text
+    alignment-baseline="central"
+    text-anchor="middle"
+    x="16"
+    y="16"
+    style="font-size: 26px"
+  >
+    🎉
+  </text>
+</svg>
