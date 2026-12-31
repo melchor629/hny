@@ -27,6 +27,7 @@ Have fun :)
 - [2024][15] ([see it in action][16])
 - [2025][17] ([see it in action][18])
 - [2026][19] ([see it in action][20])
+- [2027][21] ([see it in action][22])
 
 [1]: https://github.com/melchor629/hny/tree/master/packages/2018
 [2]: https://github.com/melchor629/hny/tree/master/packages/2019
@@ -48,3 +49,5 @@ Have fun :)
 [18]: https://fan.melchor9000.me/2025/
 [19]: https://github.com/melchor629/hny/tree/master/packages/2026
 [20]: https://fan.melchor9000.me/2026/
+[21]: https://github.com/melchor629/hny/tree/master/packages/2027
+[22]: https://fan.melchor9000.me/2027/

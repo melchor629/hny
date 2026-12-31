@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Russo+One&display=swap');
+@import 'tailwindcss';
+
+@custom-variant fullscreen (&:fullscreen);
+
+.font-russo-one {
+  font-family: 'Russo One';
+}
+
+html,
+:host {
+  color-scheme: dark;
+  font-size: 12px;
+  @apply overflow-hidden;
+}
+
+body {
+  @apply fullscreen:bg-slate-950 h-dvh w-dvw cursor-pointer overflow-hidden bg-slate-950 backdrop:bg-slate-950;
+}
