@@ -23,6 +23,32 @@ export default defineConfig({
     emptyOutDir: true,
     assetsDir: 'static',
     outDir: paths.buildPath,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          includeDependenciesRecursively: false,
+          groups: [
+            {
+              test: /node_modules\/three/,
+              name: 't',
+            },
+            {
+              test: /node_modules\/(?:@react-three|@react-spring\/three)/,
+              name: 'rt',
+            },
+            {
+              test: /node_modules\/react(?:-dom)?/,
+              name: 'r',
+            },
+            {
+              test: /node_modules/,
+              name: 's',
+              minSize: 64_000,
+            },
+          ],
+        },
+      },
+    },
   },
   server: {
     host,
