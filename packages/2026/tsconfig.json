@@ -8,7 +8,6 @@
     "skipLibCheck": true,
     "moduleResolution": "Bundler",
     "resolveJsonModule": true,
-    "allowSyntheticDefaultImports": true,
     "allowJs": true,
     "noEmit": true
   }
