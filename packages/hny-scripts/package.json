@@ -18,8 +18,10 @@
     "scripts"
   ],
   "type": "module",
-  "types": "./types.d.ts",
-  "exports": "./types.js",
+  "exports": {
+    "import": "./types.js",
+    "types": "./types.d.ts"
+  },
   "scripts": {
     "lint": "oxfmt '{bin,config,scripts}/**' --check",
     "format": "oxfmt '{bin,config,scripts}/**/*.js' --write"
