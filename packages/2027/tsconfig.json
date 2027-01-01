@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "module": "es2022",
-    "target": "es2025",
+    "target": "es2026",
     "strict": true,
     "strictNullChecks": true,
     "skipLibCheck": true,
